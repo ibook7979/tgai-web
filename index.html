@@ -1329,17 +1329,7 @@
         }
     </script>
     <script src="./rolling-feed.js" defer></script>
-    <div id="tgai-main-agent" class="fixed bottom-6 left-6 z-50">
-      <button type="button" onclick="toggleMainAgent()"
-              class="flex items-center gap-2 px-4 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold text-xs shadow-2xl border border-cyan-500/40 transition">
-        <svg class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
-        </svg>
-        <span>AI 상담</span>
-      </button>
-
-      <div id="tgai-main-agent-panel" class="hidden fixed bottom-20 left-6 w-80 sm:w-96 rounded-2xl bg-slateDeep border border-cyan-500/35 shadow-2xl overflow-hidden text-slate-100">
+    <div id="tgai-main-agent-panel" class="hidden fixed bottom-44 right-5 sm:bottom-48 sm:right-6 z-50 w-[calc(100vw-2.5rem)] max-w-sm sm:w-96 rounded-2xl bg-slateDeep border border-cyan-500/35 shadow-2xl overflow-hidden text-slate-100">
         <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-extrabold">
           <span class="text-cyan-400">TGAI 솔루션·견적 AI 상담</span>
           <button type="button" onclick="toggleMainAgent()" class="text-slate-400 hover:text-white">✕</button>
@@ -1375,7 +1365,6 @@
                  class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400">
           <button id="tgai-main-agent-submit" type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs disabled:opacity-50">전송</button>
         </form>
-      </div>
     </div>
 
     <script>
