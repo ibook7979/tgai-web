@@ -989,7 +989,7 @@
         </div>
     </div>
 
-    <!-- 우측 하단 3단 원형 버튼 (메인 다크 배경: 에메랄드·시안 AI 1순위 강조) -->
+    <!-- 우측 하단 3단 원형 버튼 (메인: AI 1순위 에메랄드·민트 강조) -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
         <!-- 1) AI 상담 원형 버튼 (힌트 배지 제거 후 원형 버튼만 유지) -->
         <button type="button" onclick="toggleMainAgent()"
@@ -1323,28 +1323,28 @@
         }
     </script>
     <script src="./rolling-feed.js" defer></script>
-    <div id="tgai-main-agent-panel" class="hidden fixed bottom-44 right-5 sm:bottom-48 sm:right-6 z-50 w-[calc(100vw-2.5rem)] max-w-sm sm:w-96 rounded-2xl bg-slateDeep border border-cyan-500/35 shadow-2xl overflow-hidden text-slate-100">
+    <div id="tgai-main-agent-panel" class="hidden fixed bottom-44 right-5 sm:bottom-48 sm:right-6 z-50 w-[calc(100vw-2.5rem)] max-w-sm sm:w-96 rounded-2xl bg-slateDeep border border-emerald-400/35 shadow-2xl overflow-hidden text-slate-100">
         <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-extrabold">
-          <span class="text-cyan-400">TGAI 솔루션·견적 AI 상담</span>
+          <span class="text-emerald-300">TGAI 솔루션·견적 AI 상담</span>
           <button type="button" onclick="toggleMainAgent()" class="text-slate-400 hover:text-white">✕</button>
         </div>
         <div id="tgai-main-agent-log" class="h-72 overflow-y-auto p-4 space-y-2.5 text-xs bg-obsidian/70">
           <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 leading-relaxed text-slate-200">
-            안녕하세요! <strong class="text-cyan-400">TGAI · tgaitech</strong> AI 안내입니다.<br>
+            안녕하세요! <strong class="text-emerald-300">TGAI · tgaitech</strong> AI 안내입니다.<br>
             스마트농업 로보틱스, 기업 AI·GIS 구축, 맞춤형 제작 의뢰, 통합 스토어 안내를 도와드립니다.
           </div>
           <div class="flex flex-wrap gap-1.5 pt-1">
-            <button type="button" onclick="sendQuickMainQuestion('자율주행 스마트농업 방제 로봇 도입 견적과 지원 기준을 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold text-[11px] transition">
-              스마트농업 로봇
+            <button type="button" onclick="sendQuickMainQuestion('스마트농업 자율주행 방제 로봇 도입 문의와 견적 기준을 알려주세요.')"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+              스마트농업 로봇 도입
             </button>
-            <button type="button" onclick="sendQuickMainQuestion('기업 맞춤형 AI 에이전트와 웹·자동화 구축 범위를 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold text-[11px] transition">
-              기업 AI·웹 구축
+            <button type="button" onclick="sendQuickMainQuestion('기업 AI·공간정보(GIS) 구축 범위와 상담 절차를 알려주세요.')"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+              기업 AI·GIS 구축
             </button>
-            <button type="button" onclick="sendQuickMainQuestion('공간정보(GIS) 입지 분석과 통합 스토어 연계 방법을 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 font-semibold text-[11px] transition">
-              GIS·통합 스토어
+            <button type="button" onclick="sendQuickMainQuestion('맞춤형 제작 의뢰와 통합 스토어 연계 방법을 알려주세요.')"
+                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+              맞춤형 제작·스토어
             </button>
           </div>
         </div>
@@ -1356,8 +1356,8 @@
         </div>
         <form onsubmit="askMainAgent(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
           <input id="tgai-main-agent-input" type="text" required placeholder="예: 방제 로봇 도입 견적이나 AI 구축 문의"
-                 class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-cyan-400">
-          <button id="tgai-main-agent-submit" type="submit" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs disabled:opacity-50">전송</button>
+                 class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-emerald-400">
+          <button id="tgai-main-agent-submit" type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs disabled:opacity-50">전송</button>
         </form>
     </div>
 
@@ -1387,7 +1387,7 @@
         const userWrap = document.createElement('div');
         userWrap.className = 'text-right';
         const userBubble = document.createElement('span');
-        userBubble.className = 'inline-block px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-left';
+        userBubble.className = 'inline-block px-3 py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold text-left';
         userBubble.textContent = msg;
         userWrap.appendChild(userBubble);
         log.appendChild(userWrap);
@@ -1423,7 +1423,7 @@
           actionBar.className = 'pt-2 border-t border-slate-800 flex flex-wrap gap-3 text-[11px] font-bold';
           actionBar.innerHTML = `
             <button type="button" onclick="toggleMainAgent(); openLeadModal('스마트농업·B2B 도입 견적 문의');" class="text-amber-400 underline">견적 신청 열기</button>
-            <a href="https://tgaitech.cafe24.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">통합 스토어 →</a>
+            <a href="https://tgaitech.cafe24.com/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline">통합 스토어 →</a>
           `;
           loadingBubble.appendChild(actionBar);
 
