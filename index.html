@@ -991,23 +991,17 @@
 
     <!-- 우측 하단 3단 원형 버튼 (메인 다크 배경: 에메랄드·시안 AI 1순위 강조) -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
-        <!-- 1) AI 상담 원형 버튼 + 첫 진입 3.5초 웰컴 힌트 -->
-        <div class="relative flex items-center">
-            <div id="tgai-main-ai-hint"
-                 class="hidden sm:flex items-center mr-2.5 px-3 py-1.5 rounded-full bg-slate-950/95 text-emerald-300 text-[11px] font-bold shadow-lg border border-emerald-400/40 whitespace-nowrap transition-opacity duration-300">
-                <span>AI 도입·견적 빠른 안내</span>
-            </div>
-            <button type="button" onclick="toggleMainAgent()"
-                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-300 via-teal-400 to-cyan-400 hover:from-emerald-200 hover:to-cyan-300 text-slate-950 border-2 border-emerald-100 shadow-2xl shadow-emerald-400/40 ring-2 ring-emerald-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
-                    aria-label="AI 상담 열기"
-                    title="AI 상담">
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                    <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
-                </svg>
-                <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight">AI</span>
-            </button>
-        </div>
+        <!-- 1) AI 상담 원형 버튼 (힌트 배지 제거 후 원형 버튼만 유지) -->
+        <button type="button" onclick="toggleMainAgent()"
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-300 via-teal-400 to-cyan-400 hover:from-emerald-200 hover:to-cyan-300 text-slate-950 border-2 border-emerald-100 shadow-2xl shadow-emerald-400/40 ring-2 ring-emerald-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
+                aria-label="AI 상담 열기"
+                title="AI 상담">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight">AI</span>
+        </button>
 
         <!-- 2) 카카오톡 채널 원형 버튼 -->
         <a href="https://pf.kakao.com/_snQNX" target="_blank" rel="noopener noreferrer"
@@ -1445,15 +1439,6 @@
         }
       }
 
-      document.addEventListener('DOMContentLoaded', () => {
-        const hint = document.getElementById('tgai-main-ai-hint');
-        if (hint) {
-          setTimeout(() => {
-            hint.style.opacity = '0';
-            setTimeout(() => hint.classList.add('sm:hidden'), 300);
-          }, 3500);
-        }
-      });
     </script>
 </body>
 </html>
