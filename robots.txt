@@ -1,0 +1,8 @@
+# tgaitech.com robots.txt (2026-12-17)
+# 기존 상태: Cloudflare 가 넣는 content-signal 주석만 있고 검색엔진용 지시문·Sitemap 줄이 없었음.
+# 배포 위치: GitHub Pages 저장소 루트(= https://tgaitech.com/robots.txt)
+
+User-agent: *
+Allow: /
+
+Sitemap: https://tgaitech.com/sitemap.xml
