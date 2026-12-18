@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  tgaitech.com sitemap (작성 2026-12-17 KST)
-  - 이 사이트는 index.html 한 장에서 navTo() 로 화면(통합 홈 / 스마트농업·AI / 협회 / 스토어)을 바꾸는 단일 페이지 구조입니다.
-    화면 전환은 #앵커나 별도 URL이 아니라서, 검색엔진에 제출할 실제 URL은 https://tgaitech.com/ 하나뿐입니다.
-  - 새 페이지(예: /products.html, /company.html)를 만들면 아래 <url> 블록을 복사해 loc/lastmod 를 바꿔 추가하세요.
+  tgaitech.com sitemap (작성 2026-12-17 KST, 2026-12-18 갱신)
+  - index.html 은 navTo() 로 화면(통합 홈 / 스마트농업·AI / 협회 / 스토어)을 바꾸는 단일 페이지 구조라
+    검색엔진에 제출할 URL은 https://tgaitech.com/ 하나입니다.
+  - 별도 HTML 페이지(smart-farm-gis-gwangju.html 등)는 아래 <url> 블록을 복사해 loc/lastmod 를 바꿔 추가하세요.
   - 쇼핑몰(tgaitech.cafe24.com)과 교육 사이트(edu.tgaitech.com)는 각자 도메인의 sitemap 을 따로 제출합니다. 여기에 넣지 마세요.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tgaitech.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://tgaitech.com/smart-farm-gis-gwangju.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
