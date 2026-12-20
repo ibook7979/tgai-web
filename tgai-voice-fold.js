@@ -5,7 +5,7 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '#tgai-fold-toggle{position:fixed;right:18px;z-index:9990;border:0;border-radius:999px;padding:8px 13px;background:rgba(15,23,42,.92);color:#fff;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}',
+    '#tgai-fold-toggle{position:fixed;right:18px;z-index:39;border:0;border-radius:999px;padding:8px 13px;background:rgba(15,23,42,.92);color:#fff;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}',
     '.tgai-folded{display:none !important}',
     '#tgai-mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:18px;line-height:1;cursor:pointer}',
     '#tgai-mic-btn.listening{background:#dc2626;border-color:#dc2626;animation:tgaiMicPulse 1s infinite}',
@@ -14,7 +14,7 @@
   document.head.appendChild(style);
 
   function findFloatButtons() {
-    var labels = ['AI 상담 열기', '카카오톡으로 상담하기', '카카오톡으로 문의하기', '빠른 견적 요청'];
+    var labels = ['AI 상담 열기', '카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담'];
     return Array.prototype.filter.call(document.querySelectorAll('a,button'), function (el) {
       var label = el.getAttribute('aria-label') || '';
       if (labels.indexOf(label) === -1) return false;
@@ -121,7 +121,7 @@
   }
 
   function scanMic() {
-    var inputs = document.querySelectorAll('input[placeholder*="궁금한 점"], textarea[placeholder*="궁금한 점"]');
+    var inputs = document.querySelectorAll('input[placeholder*="궁금한 점"], textarea[placeholder*="궁금한 점"], input[id*="agent-input"]');
     Array.prototype.forEach.call(inputs, attachMic);
   }
   scanMic();
