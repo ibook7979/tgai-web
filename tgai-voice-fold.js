@@ -1,15 +1,13 @@
-// TGAI 음성 마이크 + 화살표 버튼 접기/펼치기 (AI·마이크는 항상 표시, 기존 버튼 색상 유지)
+// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·견적 6초 자동 접힘, 기존 버튼 색상 유지)
 (function () {
   if (window.__tgaiVoiceFold) return;
   window.__tgaiVoiceFold = true;
 
   var style = document.createElement('style');
   style.textContent = [
-    '#tgai-fold-toggle{width:32px;height:32px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#0f172a;font-size:14px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;line-height:1;padding:0}',
+    '#tgai-fold-toggle{width:48px;height:28px;border:0;background:transparent;color:#0f172a;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 1px 2px rgba(255,255,255,.9)) drop-shadow(0 1px 3px rgba(0,0,0,.35))}',
     '.tgai-folded{display:none !important}',
-    '#tgai-float-mic{width:48px;height:48px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0}',
-    '#tgai-float-mic .tgai-mic-icon{font-size:17px}',
-    '#tgai-float-mic .tgai-mic-label{font-size:9px;font-weight:800}',
+    '#tgai-float-mic{width:48px;height:48px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;padding:0}',
     '#tgai-float-mic.listening{background:#dc2626;border-color:#dc2626;color:#fff;animation:tgaiMicPulse 1s infinite}',
     '#tgai-mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:18px;line-height:1;cursor:pointer}',
     '#tgai-mic-btn.listening{background:#dc2626;border-color:#dc2626;animation:tgaiMicPulse 1s infinite}',
@@ -18,6 +16,8 @@
   document.head.appendChild(style);
 
   var FOLD_LABELS = ['카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담'];
+  var ARROW_DOWN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
+  var ARROW_UP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>';
 
   function isFloatButton(el) {
     var r = el.getBoundingClientRect();
@@ -39,7 +39,7 @@
   var aiButton = null;
   var foldButtons = [];
   var folded = false;
-  try { folded = localStorage.getItem('tgaiButtonsFolded') === '1'; } catch (e) {}
+  var autoTimer = null;
 
   var toggle = document.createElement('button');
   toggle.id = 'tgai-fold-toggle';
@@ -48,23 +48,30 @@
   var floatMic = document.createElement('button');
   floatMic.id = 'tgai-float-mic';
   floatMic.type = 'button';
-  floatMic.innerHTML = '<span class="tgai-mic-icon">🎤</span><span class="tgai-mic-label">음성</span>';
+  floatMic.textContent = '🎤';
   floatMic.title = '음성으로 AI 상담하기';
   floatMic.setAttribute('aria-label', '음성으로 AI 상담하기');
 
   function applyFold() {
     foldButtons.forEach(function (el) { el.classList.toggle('tgai-folded', folded); });
-    toggle.textContent = folded ? '▼' : '▲';
+    toggle.innerHTML = folded ? ARROW_UP : ARROW_DOWN;
     toggle.title = folded ? '상담 버튼 펼치기' : '상담 버튼 접기';
     toggle.setAttribute('aria-label', folded ? '상담 버튼 펼치기' : '상담 버튼 접기');
     toggle.setAttribute('aria-expanded', String(!folded));
-    try { localStorage.setItem('tgaiButtonsFolded', folded ? '1' : '0'); } catch (e) {}
+  }
+
+  function scheduleAutoFold() {
+    if (autoTimer) clearTimeout(autoTimer);
+    if (!folded) {
+      autoTimer = setTimeout(function () { folded = true; applyFold(); }, 6000);
+    }
   }
 
   toggle.addEventListener('click', function () {
     if (!foldButtons.length) foldButtons = findFoldButtons();
     folded = !folded;
     applyFold();
+    scheduleAutoFold();
   });
 
   function chatInput() {
@@ -102,6 +109,7 @@
       if (!document.getElementById('tgai-fold-toggle')) aiButton.parentElement.insertBefore(toggle, aiButton);
       if (!document.getElementById('tgai-float-mic')) aiButton.insertAdjacentElement('afterend', floatMic);
       applyFold();
+      scheduleAutoFold();
       clearInterval(timer);
     } else if (tries > 20) {
       clearInterval(timer);
