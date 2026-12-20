@@ -9,13 +9,13 @@
     '.tgai-folded{display:none !important}',
     '#tgai-float-mic{width:48px;height:48px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 6px 18px rgba(0,0,0,.2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;padding:0}',
     '#tgai-float-mic.listening{background:#dc2626;border-color:#dc2626;color:#fff;animation:tgaiMicPulse 1s infinite}',
-    '#tgai-mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:18px;line-height:1;cursor:pointer}',
-    '#tgai-mic-btn.listening{background:#dc2626;border-color:#dc2626;animation:tgaiMicPulse 1s infinite}',
+    '#tgai-mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;display:flex;align-items:center;justify-content:center;line-height:1;cursor:pointer}',
+    '#tgai-mic-btn.listening{background:#dc2626;border-color:#dc2626;color:#fff;animation:tgaiMicPulse 1s infinite}',
     '@keyframes tgaiMicPulse{50%{transform:scale(1.1)}}'
   ].join('\n');
   document.head.appendChild(style);
 
-  var FOLD_LABELS = ['카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담'];
+  var MIC_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>'; var FOLD_LABELS = ['카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담'];
   var ARROW_DOWN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
   var ARROW_UP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>';
 
@@ -48,7 +48,7 @@
   var floatMic = document.createElement('button');
   floatMic.id = 'tgai-float-mic';
   floatMic.type = 'button';
-  floatMic.textContent = '🎤';
+  floatMic.innerHTML = MIC_SVG;
   floatMic.title = '음성으로 AI 상담하기';
   floatMic.setAttribute('aria-label', '음성으로 AI 상담하기');
 
@@ -124,7 +124,7 @@
     var mic = document.createElement('button');
     mic.id = 'tgai-mic-btn';
     mic.type = 'button';
-    mic.textContent = '🎤';
+    mic.innerHTML = MIC_SVG;
     mic.title = '음성으로 입력하기';
     mic.setAttribute('aria-label', '음성으로 입력하기');
     input.insertAdjacentElement('afterend', mic);
