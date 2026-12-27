@@ -1,4 +1,4 @@
-// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·견적 6초 자동 접힘, 기존 버튼 색상 유지)
+// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·견적 2초 자동 접힘, 기존 버튼 색상 유지)
 (function () {
   if (window.__tgaiVoiceFold) return;
   window.__tgaiVoiceFold = true;
@@ -63,7 +63,7 @@
   function scheduleAutoFold() {
     if (autoTimer) clearTimeout(autoTimer);
     if (!folded) {
-      autoTimer = setTimeout(function () { folded = true; applyFold(); }, 6000);
+      autoTimer = setTimeout(function () { folded = true; applyFold(); }, 2000);
     }
   }
 
