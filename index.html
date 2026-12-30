@@ -291,6 +291,35 @@
                 <span>TGAI 통합 스토어 (장비·교재)</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
             </a>
+
+            <!-- [2026-12-31 추가] TGAI 서비스 바로가기 -->
+            <div class="pt-2 mt-1 border-t border-slate-700/70">
+                <div class="px-3 pb-1.5 text-[11px] font-extrabold tracking-[0.16em] text-cyan-300/80">TGAI 서비스</div>
+                <div class="space-y-1.5">
+                    <a href="https://land.tgaitech.com/" target="_blank" rel="noopener noreferrer"
+                       onclick="document.getElementById('m-menu').classList.add('hidden')"
+                       class="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        <span>TGAI 랜드 <span class="text-indigo-300">(부동산·농지·토양)</span></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-indigo-300" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://town.tgaitech.com/" target="_blank" rel="noopener noreferrer"
+                       onclick="document.getElementById('m-menu').classList.add('hidden')"
+                       class="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        <span>동네마켓 <span class="text-emerald-300">(town)</span></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-emerald-300" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" onclick="scrollToServicePreview('preview-poongnyeon')"
+                            class="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        <span>풍년곳간 <span class="text-emerald-300">(by TG스마트팜)</span></span>
+                        <span class="shrink-0 ml-2 px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold leading-none">준비 중</span>
+                    </button>
+                    <button type="button" onclick="scrollToServicePreview('preview-tgbooks')"
+                            class="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                        <span>티지북스 <span class="text-amber-300">(TG Books)</span></span>
+                        <span class="shrink-0 ml-2 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold leading-none">준비 중</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -645,7 +674,7 @@
                 </div>
 
                 <!-- [2026-12-31 추가] 풍년곳간 (by TG스마트팜) 미리보기 카드 -->
-                <div id="preview-poongnyeon" class="amz-glass rounded-3xl overflow-hidden mt-8 border-emerald-500/30">
+                <div id="preview-poongnyeon" class="amz-glass rounded-3xl overflow-hidden mt-8 border-emerald-500/30 scroll-mt-24">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
                         <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
                             <img src="assets/poongnyeon-preview.jpg" alt="풍년곳간 (by TG스마트팜) 미리보기" width="800" height="476" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
@@ -915,7 +944,7 @@
 
             <!-- [2026-12-31 추가] 티지북스 (TG Books) 미리보기 카드 -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-                <div id="preview-tgbooks" class="amz-glass rounded-3xl overflow-hidden border-amber-500/30">
+                <div id="preview-tgbooks" class="amz-glass rounded-3xl overflow-hidden border-amber-500/30 scroll-mt-24">
                     <div class="grid grid-cols-1 lg:grid-cols-12">
                         <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
                             <img src="assets/tgbooks-preview.jpg" alt="티지북스 (TG Books) 미리보기" width="800" height="478" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
@@ -1163,14 +1192,15 @@
 
     <!-- 우측 하단 3단 원형 버튼 (메인: AI 1순위 에메랄드·민트 강조) -->
     <div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
-        <!-- 1) AI 상담 원형 버튼 (힌트 배지 제거 후 원형 버튼만 유지) -->
+        <!-- 1) AI 상담 원형 버튼 (라인형 마이크 + AI 라벨) -->
         <button type="button" onclick="toggleMainAgent()"
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-300 via-teal-400 to-cyan-400 hover:from-emerald-200 hover:to-cyan-300 text-slate-950 border-2 border-emerald-100 shadow-2xl shadow-emerald-400/40 ring-2 ring-emerald-300/60 flex flex-col items-center justify-center leading-none transition hover:scale-105"
                 aria-label="AI 상담 열기"
                 title="AI 상담">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                <circle cx="12" cy="10" r="1.5" fill="currentColor" stroke="none" />
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
             </svg>
             <span class="text-[11px] sm:text-xs font-black mt-0.5 tracking-tight">AI</span>
         </button>
@@ -1213,6 +1243,22 @@
                 activeBtn.classList.add('bg-cyan-500/15', 'text-cyan-400', 'border', 'border-cyan-500/30');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 모바일 메뉴의 미리보기 카드 바로가기 (홈 탭이 아니면 홈으로 전환 후 부드럽게 스크롤)
+        function scrollToServicePreview(targetId) {
+            const menu = document.getElementById('m-menu');
+            if (menu) menu.classList.add('hidden');
+            const target = document.getElementById(targetId);
+            if (!target) return;
+            const reveal = () => target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const home = document.getElementById('view-home');
+            if (home && !home.classList.contains('active')) {
+                navTo('home');
+                setTimeout(reveal, 420);
+            } else {
+                reveal();
+            }
         }
 
         function handleQuickSearch() {
@@ -1721,5 +1767,5 @@
       }
 
     </script>
-<script src="tgai-voice-fold.js?v=6" defer></script></body>
+<script src="tgai-voice-fold.js?v=7" defer></script></body>
 </html>

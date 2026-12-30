@@ -54,6 +54,8 @@
 
   function applyFold() {
     foldButtons.forEach(function (el) { el.classList.toggle('tgai-folded', folded); });
+    // 별도 흰색 마이크 버튼도 함께 접어, 접힌 상태에는 AI(마이크) 버튼 1개만 남긴다.
+    floatMic.classList.toggle('tgai-folded', folded);
     toggle.innerHTML = folded ? ARROW_UP : ARROW_DOWN;
     toggle.title = folded ? '상담 버튼 펼치기' : '상담 버튼 접기';
     toggle.setAttribute('aria-label', folded ? '상담 버튼 펼치기' : '상담 버튼 접기');
