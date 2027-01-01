@@ -1224,6 +1224,12 @@
             <i class="fa-solid fa-headset text-sm"></i>
             <span class="text-[9px] font-black mt-0.5">견적</span>
         </button>
+        <!-- ▼ 새 버튼 1개 : 강사·기관 매칭 신청 -->
+        <!-- ① 새 버튼 1개 — 기존 우측 하단 스택의 마지막(견적 버튼 다음)에 추가 -->
+        <button type="button" id="tgaiMmOpen" class="tgai-mm-fab" aria-label="강사·기관 매칭 신청" title="강사·기관 매칭 신청" aria-haspopup="dialog" aria-controls="tgaiMmOverlay">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>매칭</span>
+        </button>
     </div>
 
     <script>
@@ -1767,5 +1773,527 @@
       }
 
     </script>
-<script src="tgai-voice-fold.js?v=7" defer></script></body>
+<script src="tgai-voice-fold.js?v=7" defer></script>
+<!-- ▼ 새 팝업 1개 + 스타일 + 스크립트 (강사·기관 매칭 신청) -->
+<!-- ② 새 팝업 1개 : 강사·기관 매칭 신청 -->
+<div id="tgaiMmOverlay" class="tgai-mm-overlay" hidden>
+  <div class="tgai-mm-card" id="tgaiMmCard" role="dialog" aria-modal="true" aria-labelledby="tgaiMmTitle" aria-describedby="tgaiMmDesc">
+    <div class="tgai-mm-head">
+      <div class="tgai-mm-kicker">TGAI · TEACHER &amp; INSTITUTION MATCHING</div>
+      <h2 id="tgaiMmTitle">강사·기관 매칭 신청</h2>
+      <p id="tgaiMmDesc">AI·로봇·코딩·스마트팜 강의가 필요한 기관과, 강의·협업을 찾는 강사를 잇는 신청 창구입니다.</p>
+      <button type="button" class="tgai-mm-x" id="tgaiMmX" aria-label="매칭 신청 팝업 닫기">×</button>
+    </div>
+
+    <div class="tgai-mm-body" id="tgaiMmBody">
+      <!-- 보기 1: 신청서 -->
+      <div id="tgaiMmFormView">
+        <div class="tgai-mm-tabs" role="tablist" aria-label="신청 유형 선택">
+          <button type="button" class="tgai-mm-tab" id="tgaiMmTabInst" role="tab" aria-selected="true" aria-controls="tgaiMmPanelInst"><b>강사가 필요해요</b><small>기관·학교·학원</small></button>
+          <button type="button" class="tgai-mm-tab" id="tgaiMmTabIns" role="tab" aria-selected="false" aria-controls="tgaiMmPanelIns"><b>강의·협업 찾아요</b><small>강사</small></button>
+        </div>
+
+        <details class="tgai-mm-guide" id="tgaiMmGuide">
+          <summary>무료 안내 보기 — 절차 · 비용 (동의 없이 열람 가능)</summary>
+          <div class="tgai-mm-gbody">
+            <ol class="tgai-mm-steps">
+              <li><b>신청</b><span>신청서 작성 (1분)</span></li>
+              <li><b>확인</b><span>담당자 확인 (영업일 1~2일)</span></li>
+              <li><b>안내</b><span>후보 강사·견적 안내</span></li>
+              <li><b>계약</b><span>기관과 교육 용역 계약</span></li>
+              <li><b>진행</b><span>강의 진행·정산</span></li>
+            </ol>
+            <p>· 기관 신청·상담 비용은 <b>0원</b>입니다. 강의료는 안내받은 견적에 따라 기관이 지급합니다.<br>· 강사 등록은 무료이며, 강의가 확정되면 용역 계약에 따라 강의료를 지급합니다.<br>· 신청 내용은 매칭 목적에만 사용합니다. 개인정보 동의는 신청서 맨 아래에서 받습니다.</p>
+          </div>
+        </details>
+
+        <!-- 탭 1 — 강사가 필요해요 (기관·학교·학원) -->
+        <div id="tgaiMmPanelInst" role="tabpanel" aria-labelledby="tgaiMmTabInst">
+          <form id="tgaiMmFormInst" class="tgai-mm-form" novalidate>
+            <div class="tgai-mm-grid">
+              <label class="tgai-mm-field"><span>기관명 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmOrg" name="org" type="text" autocomplete="organization" placeholder="예: OO초등학교 · OO평생교육원">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>담당자 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmContact" name="contact" type="text" autocomplete="name" placeholder="예: 홍길동 선생님">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>연락처 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmPhone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>예산 범위</span>
+                <select id="tgaiMmBudget" name="budget">
+                  <option value="">선택 안 함 (협의)</option>
+                  <option value="100만원 이하">100만원 이하</option>
+                  <option value="100~300만원">100~300만원</option>
+                  <option value="300~500만원">300~500만원</option>
+                  <option value="500만원 이상">500만원 이상</option>
+                  <option value="기관 예산 기준 협의">기관 예산 기준 협의</option>
+                </select>
+                <em class="tgai-mm-errmsg"></em></label>
+            </div>
+
+            <div class="tgai-mm-field">
+              <span>희망 분야 <b class="tgai-mm-req">*</b> <small class="tgai-mm-sub">(여러 개 선택 가능)</small></span>
+              <div class="tgai-mm-chips" id="tgaiMmInstFields" role="group" aria-label="희망 분야">
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">AI·생성형AI</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">로봇·로보틱스</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">코딩·SW</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">스마트팜</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">공간정보(GIS)</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">특강·직무교육</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">방과후·돌봄</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">기타</button>
+              </div>
+              <em class="tgai-mm-errmsg"></em>
+            </div>
+
+            <div class="tgai-mm-grid">
+              <label class="tgai-mm-field"><span>대상·인원</span>
+                <input id="tgaiMmAud" name="audience" type="text" placeholder="예: 초등 5~6학년 24명">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>희망 날짜·차시</span>
+                <input id="tgaiMmSched" name="schedule" type="text" placeholder="예: 2027년 2월, 2시간×4차시">
+                <em class="tgai-mm-errmsg"></em></label>
+            </div>
+
+            <label class="tgai-mm-field"><span>요청 내용</span>
+              <textarea id="tgaiMmMemo" name="memo" rows="2" placeholder="예: 올로 AI 1~2단계 입문 / 교구 10세트 포함 견적 요청"></textarea>
+              <em class="tgai-mm-errmsg"></em></label>
+
+            <div class="tgai-mm-consent">
+              <label class="tgai-mm-check"><input type="checkbox" id="tgaiMmPrivInst"><span><b class="tgai-mm-req">[필수]</b> 개인정보 수집·이용 및 매칭 목적 제3자 제공에 동의합니다. (매칭 신청 시 필수)</span></label>
+              <label class="tgai-mm-check"><input type="checkbox" id="tgaiMmMktInst"><span><b class="tgai-mm-opt">[선택]</b> 마케팅·교육 소식과 상세 자료(교안·강사 가이드) 수신에 동의합니다.</span></label>
+              <em class="tgai-mm-errmsg"></em>
+              <details class="tgai-mm-priv"><summary>개인정보 수집 항목·기간 보기</summary><div>· 수집 항목(필수): 기관명, 담당자, 연락처, 희망 분야, 대상·인원, 희망 일정, 예산 범위, 요청 내용<br>· 이용 목적: 매칭 상담, 견적 안내, 후보 강사에게 요청 내용 전달(기관명·분야·일정·인원)<br>· 보유 기간: 접수 후 1년(목적 달성 또는 요청 시 삭제)<br>· 동의를 거부할 권리가 있으며, 거부 시 매칭 신청 접수가 제한됩니다. (기본 안내 열람은 동의 없이 가능)</div></details>
+              <p class="tgai-mm-hint">동의하지 않아도 위 <b>무료 안내</b>는 볼 수 있습니다. 매칭 신청(접수)에만 필수 동의가 필요합니다.</p>
+            </div>
+
+            <p class="tgai-mm-note"><b>※ 시제품</b> — 이 브라우저(localStorage)에만 저장됩니다. 실제 접수는 시트 <b>매칭_접수</b>·n8n 연결 후 확정됩니다.</p>
+            <button type="submit" class="tgai-mm-submit" id="tgaiMmSubmitInst">매칭 신청 접수하기</button>
+          </form>
+        </div>
+
+        <!-- 탭 2 — 강의·협업 찾아요 (강사) -->
+        <div id="tgaiMmPanelIns" role="tabpanel" aria-labelledby="tgaiMmTabIns" hidden>
+          <form id="tgaiMmFormIns" class="tgai-mm-form" novalidate>
+            <div class="tgai-mm-grid">
+              <label class="tgai-mm-field"><span>이름 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmName" name="name" type="text" autocomplete="name" placeholder="예: 김OO">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>연락처 또는 이메일 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmInsContact" name="contact" type="text" placeholder="010-0000-0000 또는 email@example.com">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>활동 지역 <b class="tgai-mm-req">*</b></span>
+                <input id="tgaiMmRegion" name="region" type="text" placeholder="예: 광주·전남 / 수도권 출강 가능">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>희망 강사료 기준</span>
+                <input id="tgaiMmFee" name="fee" type="text" placeholder="예: 2시간 40만원~ / 협의">
+                <em class="tgai-mm-errmsg"></em></label>
+              <label class="tgai-mm-field"><span>경력·보유 자격</span>
+                <input id="tgaiMmCareer" name="career" type="text" placeholder="예: 방과후 AI 강사 5년 · 평생교육사 2급">
+                <em class="tgai-mm-errmsg"></em></label>
+            </div>
+
+            <div class="tgai-mm-field">
+              <span>가능 분야 <b class="tgai-mm-req">*</b> <small class="tgai-mm-sub">(여러 개 선택 가능)</small></span>
+              <div class="tgai-mm-chips" id="tgaiMmInsFields" role="group" aria-label="가능 분야">
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">AI·생성형AI</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">로봇·로보틱스</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">코딩·SW</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">스마트팜</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">공간정보(GIS)</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">특강·직무교육</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">방과후·돌봄</button>
+                <button type="button" class="tgai-mm-chip" aria-pressed="false">기타</button>
+              </div>
+              <em class="tgai-mm-errmsg"></em>
+            </div>
+
+            <label class="tgai-mm-field"><span>한 줄 소개</span>
+              <textarea id="tgaiMmIntro" name="intro" rows="2" placeholder="예: 초등 3~6학년 대상 블록코딩·AI 로봇 수업을 5년간 진행했습니다."></textarea>
+              <em class="tgai-mm-errmsg"></em></label>
+
+            <div class="tgai-mm-consent">
+              <label class="tgai-mm-check"><input type="checkbox" id="tgaiMmPrivIns"><span><b class="tgai-mm-req">[필수]</b> 개인정보 수집·이용 및 기관(매칭 대상)에 강사 정보 제공에 동의합니다. (매칭 신청 시 필수)</span></label>
+              <label class="tgai-mm-check"><input type="checkbox" id="tgaiMmMktIns"><span><b class="tgai-mm-opt">[선택]</b> 마케팅·교육 소식과 상세 자료(교안·강사 가이드) 수신에 동의합니다.</span></label>
+              <em class="tgai-mm-errmsg"></em>
+              <details class="tgai-mm-priv"><summary>개인정보 수집 항목·기간 보기</summary><div>· 수집 항목(필수): 이름, 연락처 또는 이메일, 가능 분야, 활동 지역, 경력·자격, 희망 강사료 기준, 한 줄 소개<br>· 이용 목적: 강사 풀 등록, 기관 요청과의 매칭 상담, 기관에 후보 강사 정보 제공<br>· 보유 기간: 등록 후 1년(목적 달성 또는 요청 시 삭제)<br>· 동의를 거부할 권리가 있으며, 거부 시 매칭 신청 접수가 제한됩니다. (기본 안내 열람은 동의 없이 가능)</div></details>
+              <p class="tgai-mm-hint">동의하지 않아도 위 <b>무료 안내</b>는 볼 수 있습니다. 매칭 신청(접수)에만 필수 동의가 필요합니다.</p>
+            </div>
+
+            <p class="tgai-mm-note"><b>※ 시제품</b> — 이 브라우저(localStorage)에만 저장됩니다. 실제 접수는 시트 <b>매칭_접수</b>·n8n 연결 후 확정됩니다.</p>
+            <button type="submit" class="tgai-mm-submit" id="tgaiMmSubmitIns">매칭 신청 접수하기</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 보기 2: 접수 결과 -->
+      <div id="tgaiMmResultView" hidden>
+        <div class="tgai-mm-reshead"><span class="tgai-mm-ok" aria-hidden="true">✓</span> <span>접수되었습니다 <small>— 브라우저 임시 저장</small></span></div>
+        <div class="tgai-mm-warn"><b>시제품 안내</b> — 아직 실제 서버로 전송되지 않았습니다. 이 브라우저(localStorage)에만 저장되며, 정식 오픈 시 구글 시트 <b>매칭_접수</b> 탭·n8n 웹훅 연결 후 접수가 확정됩니다.</div>
+        <p class="tgai-mm-recid">접수번호 <b id="tgaiMmResId">-</b> · 접수시각 <span id="tgaiMmResTime">-</span> (KST)</p>
+        <div class="tgai-mm-block">
+          <div class="tgai-mm-blockhead"><span>접수 요약 (카톡·메일로 보낼 수 있습니다)</span><button type="button" class="tgai-mm-copy" id="tgaiMmCopySummary">접수 요약 복사</button></div>
+          <pre class="tgai-mm-pre" id="tgaiMmSummary" tabindex="0"></pre>
+        </div>
+        <div class="tgai-mm-block">
+          <div class="tgai-mm-blockhead"><span>시트·n8n 연동용 JSON 구조 (매칭_접수 A~K 행 포함)</span><button type="button" class="tgai-mm-copy" id="tgaiMmCopyJson">JSON 복사</button></div>
+          <pre class="tgai-mm-pre" id="tgaiMmJson" tabindex="0"></pre>
+        </div>
+        <div class="tgai-mm-resactions">
+          <button type="button" class="tgai-mm-btn" id="tgaiMmAgain">다른 신청 추가</button>
+          <button type="button" class="tgai-mm-btn tgai-mm-primary" id="tgaiMmResClose">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgai-mm-foot">
+      <span id="tgaiMmSaved">이 브라우저에 저장된 접수 0건</span>
+      <span>문의 <b>0507-1412-4181</b>(tgaitech.com) / <b>0507-1417-4181</b>(edu.tgaitech.com)</span>
+    </div>
+  </div>
+</div>
+
+<style id="tgai-mm-style">
+/* TGAI 강사·기관 매칭 신청 모달 — 스코프 전용 스타일 (tgai-mm- 접두사) */
+.tgai-mm-fab{position:relative;width:44px;height:44px;border-radius:999px;border:2px solid #dbeafe;background:linear-gradient(135deg,#3b82f6,#1e3a8a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.45);transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.tgai-mm-fab:hover{transform:scale(1.05)}
+.tgai-mm-fab svg{width:16px;height:16px;display:block}
+.tgai-mm-fab span{font-size:9px;font-weight:900;margin-top:2px;letter-spacing:-.02em}
+@media (min-width:640px){.tgai-mm-fab{width:48px;height:48px}.tgai-mm-fab svg{width:17px;height:17px}.tgai-mm-fab span{font-size:9.5px}}
+
+.tgai-mm-overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:#0f172a;line-height:1.5;text-align:left}
+.tgai-mm-overlay[hidden]{display:none}
+.tgai-mm-overlay *,.tgai-mm-overlay *::before,.tgai-mm-overlay *::after{box-sizing:border-box}
+.tgai-mm-card{width:min(600px,100%);max-height:100%;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(2,6,23,.5);border:1px solid rgba(191,219,254,.7);animation:tgaiMmIn .18s ease-out}
+@keyframes tgaiMmIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.tgai-mm-head{position:relative;padding:12px 20px 10px;background:linear-gradient(135deg,#0B1938 0%,#17346e 58%,#1E3A8A 100%);color:#fff;flex:0 0 auto}
+.tgai-mm-kicker{font-size:10px;font-weight:800;letter-spacing:.08em;color:#7dd3fc}
+.tgai-mm-head h2{margin:2px 0;font-size:18px;font-weight:900;letter-spacing:-.02em;padding-right:38px;color:#fff;line-height:1.3}
+.tgai-mm-head p{margin:0;font-size:11px;color:#cbd5e1;padding-right:30px;line-height:1.4}
+.tgai-mm-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.tgai-mm-x:hover{background:rgba(255,255,255,.22)}
+.tgai-mm-body{padding:10px 20px 12px;overflow-y:auto;flex:1 1 auto;min-height:0}
+.tgai-mm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f5f9;border-radius:14px;padding:4px}
+.tgai-mm-tab{border:0;background:transparent;border-radius:11px;padding:6px 10px;text-align:left;cursor:pointer;color:#475569;font-family:inherit}
+.tgai-mm-tab b{display:block;font-size:13px;font-weight:800}
+.tgai-mm-tab small{display:block;font-size:10px;color:#64748b;margin-top:1px}
+.tgai-mm-tab[aria-selected="true"]{background:#fff;color:#0B1938;box-shadow:0 1px 2px rgba(15,23,42,.1)}
+.tgai-mm-tab[aria-selected="true"] small{color:#1d4ed8}
+.tgai-mm-guide{margin:10px 0 2px;border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:0 12px;font-size:12px}
+.tgai-mm-guide summary{cursor:pointer;padding:6px 0;font-weight:800;color:#1e40af}
+.tgai-mm-gbody{padding:0 0 10px;color:#334155;font-size:11.5px;line-height:1.65}
+.tgai-mm-gbody p{margin:0}
+.tgai-mm-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 0 8px;padding:0;list-style:none;counter-reset:st}
+.tgai-mm-steps li{border:1px solid #dbeafe;background:#fff;border-radius:9px;padding:6px 4px;text-align:center;counter-increment:st}
+.tgai-mm-steps li b{display:block;font-size:11px;color:#1e3a8a}
+.tgai-mm-steps li b::before{content:counter(st) ". "}
+.tgai-mm-steps li span{display:block;font-size:9.5px;color:#64748b;line-height:1.35;margin-top:1px}
+.tgai-mm-form{display:block;margin-top:10px}
+.tgai-mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.tgai-mm-field{display:block;font-size:11.5px;font-weight:700;color:#334155;min-width:0;margin-top:6px}
+.tgai-mm-grid .tgai-mm-field{margin-top:0}
+.tgai-mm-field > span{display:block;margin-bottom:3px}
+.tgai-mm-req{color:#e11d48}
+.tgai-mm-opt{color:#0369a1;font-weight:800}
+.tgai-mm-sub{font-weight:600;color:#94a3b8;font-size:10.5px}
+.tgai-mm-field input,.tgai-mm-field select,.tgai-mm-field textarea{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:6px 10px;font-size:12.5px;background:#fff;color:#0f172a;outline:none;font-weight:500;font-family:inherit;height:auto;box-shadow:none;letter-spacing:normal}
+.tgai-mm-field textarea{resize:vertical;line-height:1.5}
+.tgai-mm-field input:focus,.tgai-mm-field select:focus,.tgai-mm-field textarea:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.tgai-mm-field.tgai-mm-err input,.tgai-mm-field.tgai-mm-err select,.tgai-mm-field.tgai-mm-err textarea{border-color:#e11d48;background:#fff5f6}
+.tgai-mm-errmsg{display:none;color:#be123c;font-size:11px;font-weight:700;margin-top:3px;font-style:normal}
+.tgai-mm-field.tgai-mm-err .tgai-mm-errmsg{display:block}
+.tgai-mm-chips{display:flex;flex-wrap:wrap;gap:5px}
+.tgai-mm-chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.4}
+.tgai-mm-chip[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.tgai-mm-consent{margin-top:9px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;padding:8px 12px}
+.tgai-mm-consent.tgai-mm-err{border-color:#fda4af;background:#fff5f6}
+.tgai-mm-consent.tgai-mm-err .tgai-mm-errmsg{display:block}
+.tgai-mm-check{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#0f172a;font-weight:600;line-height:1.45;cursor:pointer}
+.tgai-mm-check + .tgai-mm-check{margin-top:5px}
+.tgai-mm-check input{margin:2px 0 0;width:15px;height:15px;accent-color:#1d4ed8;flex:0 0 auto}
+.tgai-mm-hint{margin:4px 0 0;font-size:10px;color:#64748b;line-height:1.45}
+.tgai-mm-priv{margin-top:6px;font-size:11px;color:#475569}
+.tgai-mm-priv summary{cursor:pointer;font-weight:700;color:#1e40af}
+.tgai-mm-priv div{padding:4px 0 2px;line-height:1.55}
+.tgai-mm-submit{width:100%;margin-top:8px;border:0;border-radius:12px;background:linear-gradient(90deg,#1d4ed8,#2563eb);color:#fff;font-weight:800;font-size:14px;padding:10px;cursor:pointer;font-family:inherit}
+.tgai-mm-submit:hover{filter:brightness(1.06)}
+.tgai-mm-note{margin:6px 0 0;font-size:10.5px;color:#64748b;line-height:1.5}
+.tgai-mm-note b{color:#b45309}
+.tgai-mm-reshead{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:900;color:#0f172a}
+.tgai-mm-reshead small{font-size:11.5px;font-weight:600;color:#64748b}
+.tgai-mm-ok{width:26px;height:26px;border-radius:999px;background:#16a34a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
+.tgai-mm-warn{margin-top:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:9px 11px;font-size:11.5px;line-height:1.55}
+.tgai-mm-recid{margin:8px 0 0;font-size:11.5px;color:#475569}
+.tgai-mm-recid b{color:#0f172a}
+.tgai-mm-block{margin-top:9px}
+.tgai-mm-blockhead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#334155;margin-bottom:4px}
+.tgai-mm-copy{border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-weight:800;font-size:11px;border-radius:8px;padding:4px 9px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tgai-mm-pre{margin:0;background:#0b1120;color:#e2e8f0;border-radius:10px;padding:10px 11px;font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;max-height:170px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tgai-mm-resactions{display:flex;gap:8px;margin-top:12px}
+.tgai-mm-btn{flex:1;border-radius:12px;padding:11px;font-weight:800;font-size:13px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#1e293b;font-family:inherit}
+.tgai-mm-btn.tgai-mm-primary{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.tgai-mm-foot{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;padding:7px 20px;border-top:1px solid #e2e8f0;background:#f8fafc;font-size:10.5px;color:#64748b}
+.tgai-mm-foot b{color:#0f172a}
+@media (max-width:600px){
+  .tgai-mm-overlay{padding:8px;align-items:flex-end}
+  .tgai-mm-card{width:100%;max-height:96%;border-radius:18px}
+  .tgai-mm-head{padding:11px 14px 10px}
+  .tgai-mm-head h2{font-size:17px}
+  .tgai-mm-body{padding:10px 14px 12px}
+  .tgai-mm-grid{grid-template-columns:1fr}
+  .tgai-mm-tab b{font-size:12.5px}
+  .tgai-mm-foot{padding:7px 14px}
+  .tgai-mm-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){.tgai-mm-card{animation:none}}
+</style>
+
+<script>
+/* TGAI 강사·기관 매칭 신청 모달 — 독립 스크립트 (기존 사이트 스크립트와 충돌 없음) */
+(function(){
+'use strict';
+if(window.__tgaiMmModal) return;
+window.__tgaiMmModal = true;
+
+var LS_KEY = 'tgai_matching_apps_v1';
+var WEBHOOK_URL = window.TGAI_MM_WEBHOOK || '';
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function pad(n){ n = String(n); return n.length < 2 ? '0' + n : n; }
+
+var overlay = $('#tgaiMmOverlay');
+if(!overlay) return;
+var card = $('#tgaiMmCard');
+var lastFocus = null;
+var state = { tab: 'inst' };
+
+function loadAll(){ try{ var a = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function saveAll(l){ try{ localStorage.setItem(LS_KEY, JSON.stringify(l)); }catch(e){} }
+function refreshSaved(){ var n = loadAll().length; var el = $('#tgaiMmSaved'); if(el) el.textContent = '이 브라우저에 저장된 접수 ' + n + '건'; }
+
+function setTab(tab){
+  state.tab = tab;
+  var isInst = (tab === 'inst');
+  $('#tgaiMmTabInst').setAttribute('aria-selected', String(isInst));
+  $('#tgaiMmTabIns').setAttribute('aria-selected', String(!isInst));
+  $('#tgaiMmPanelInst').hidden = !isInst;
+  $('#tgaiMmPanelIns').hidden = isInst;
+}
+function showForm(){ $('#tgaiMmFormView').hidden = false; $('#tgaiMmResultView').hidden = true; }
+function showResult(){ $('#tgaiMmFormView').hidden = true; $('#tgaiMmResultView').hidden = false; }
+
+function openModal(tab){
+  if(tab) setTab(tab);
+  showForm(); refreshSaved();
+  lastFocus = document.activeElement;
+  overlay.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  var first = state.tab === 'inst' ? $('#tgaiMmOrg') : $('#tgaiMmName');
+  setTimeout(function(){ try{ first.focus(); }catch(e){} }, 30);
+}
+function closeModal(){
+  if(overlay.hidden) return;
+  overlay.hidden = true;
+  document.documentElement.style.overflow = '';
+  try{ if(lastFocus && lastFocus.focus) lastFocus.focus(); }catch(e){}
+}
+$('#tgaiMmOpen').addEventListener('click', function(){ openModal(state.tab); });
+$('#tgaiMmX').addEventListener('click', closeModal);
+$('#tgaiMmResClose').addEventListener('click', closeModal);
+overlay.addEventListener('mousedown', function(e){ if(e.target === overlay) closeModal(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && !overlay.hidden) closeModal();
+  if(e.key === 'Tab' && !overlay.hidden){
+    var f = $$('button,input,select,textarea,a[href],[tabindex="0"]', card).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+    if(!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+$('#tgaiMmTabInst').addEventListener('click', function(){ setTab('inst'); });
+$('#tgaiMmTabIns').addEventListener('click', function(){ setTab('ins'); });
+
+$$('.tgai-mm-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var on = chip.getAttribute('aria-pressed') !== 'true';
+    chip.setAttribute('aria-pressed', String(on));
+    var g = chip.closest('.tgai-mm-field'); if(g) g.classList.remove('tgai-mm-err');
+  });
+});
+function chipsOf(sel){ return $$(sel + ' .tgai-mm-chip[aria-pressed="true"]').map(function(c){ return c.textContent.trim(); }); }
+
+function kstParts(){
+  var d = new Date(Date.now() + 9 * 3600 * 1000);
+  return { y: d.getUTCFullYear(), m: pad(d.getUTCMonth() + 1), d: pad(d.getUTCDate()), hh: pad(d.getUTCHours()), mm: pad(d.getUTCMinutes()), ss: pad(d.getUTCSeconds()) };
+}
+function stampISO(){ var p = kstParts(); return p.y + '-' + p.m + '-' + p.d + 'T' + p.hh + ':' + p.mm + ':' + p.ss + '+09:00'; }
+function stampMinute(){ var p = kstParts(); return p.y + '-' + p.m + '-' + p.d + ' ' + p.hh + ':' + p.mm; }
+
+function digits(v){ return String(v || '').replace(/[^0-9]/g, ''); }
+function phoneOk(v){ var d = digits(v); return d.length >= 8 && d.length <= 13 && /^[0-9+\-\s().]+$/.test(String(v)); }
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); }
+
+function validateInst(){
+  var errs = [];
+  if(!$('#tgaiMmOrg').value.trim()) errs.push({ el: '#tgaiMmOrg', msg: '기관명을 입력해 주세요.' });
+  if(!$('#tgaiMmContact').value.trim()) errs.push({ el: '#tgaiMmContact', msg: '담당자 성함을 입력해 주세요.' });
+  var ph = $('#tgaiMmPhone').value.trim();
+  if(!ph) errs.push({ el: '#tgaiMmPhone', msg: '연락처를 입력해 주세요.' });
+  else if(!phoneOk(ph)) errs.push({ el: '#tgaiMmPhone', msg: '연락처 형식을 확인해 주세요. (예: 010-1234-5678)' });
+  if(!chipsOf('#tgaiMmInstFields').length) errs.push({ el: '#tgaiMmInstFields', msg: '희망 분야를 1개 이상 선택해 주세요.' });
+  if(!$('#tgaiMmPrivInst').checked) errs.push({ el: '#tgaiMmPrivInst', msg: '개인정보 수집·이용 동의(필수)에 체크해 주세요.', consent: true });
+  return errs;
+}
+function validateIns(){
+  var errs = [];
+  if(!$('#tgaiMmName').value.trim()) errs.push({ el: '#tgaiMmName', msg: '이름을 입력해 주세요.' });
+  var c = $('#tgaiMmInsContact').value.trim();
+  if(!c) errs.push({ el: '#tgaiMmInsContact', msg: '연락처 또는 이메일을 입력해 주세요.' });
+  else if(!phoneOk(c) && !emailOk(c)) errs.push({ el: '#tgaiMmInsContact', msg: '연락처(010-0000-0000) 또는 이메일 형식을 확인해 주세요.' });
+  if(!$('#tgaiMmRegion').value.trim()) errs.push({ el: '#tgaiMmRegion', msg: '활동 지역을 입력해 주세요.' });
+  if(!chipsOf('#tgaiMmInsFields').length) errs.push({ el: '#tgaiMmInsFields', msg: '가능 분야를 1개 이상 선택해 주세요.' });
+  if(!$('#tgaiMmPrivIns').checked) errs.push({ el: '#tgaiMmPrivIns', msg: '개인정보 수집·이용 동의(필수)에 체크해 주세요.', consent: true });
+  return errs;
+}
+function clearErrors(form){
+  $$('.tgai-mm-field.tgai-mm-err', form).forEach(function(f){ f.classList.remove('tgai-mm-err'); });
+  $$('.tgai-mm-consent.tgai-mm-err', form).forEach(function(f){ f.classList.remove('tgai-mm-err'); });
+  $$('.tgai-mm-errmsg', form).forEach(function(e){ e.textContent = ''; });
+}
+function showErrors(form, errs){
+  clearErrors(form);
+  var firstEl = null;
+  errs.forEach(function(er){
+    var el = $(er.el, form); if(!el) return;
+    var box = er.consent ? el.closest('.tgai-mm-consent') : el.closest('.tgai-mm-field');
+    if(box){ box.classList.add('tgai-mm-err'); var m = $('.tgai-mm-errmsg', box); if(m) m.textContent = er.msg; }
+    if(!firstEl) firstEl = el;
+  });
+  if(firstEl){ try{ firstEl.scrollIntoView({ block: 'center' }); firstEl.focus({ preventScroll: true }); }catch(e){} }
+}
+$$('#tgaiMmFormInst, #tgaiMmFormIns').forEach(function(form){
+  function clearOne(e){ var b = e.target.closest ? e.target.closest('.tgai-mm-field, .tgai-mm-consent') : null; if(b && b.classList.contains('tgai-mm-err')){ b.classList.remove('tgai-mm-err'); var m = $('.tgai-mm-errmsg', b); if(m) m.textContent = ''; } }
+  form.addEventListener('input', clearOne);
+  form.addEventListener('change', clearOne);
+});
+
+function siteName(){ return (location.hostname || 'site'); }
+
+function buildRecord(type){
+  var p = kstParts();
+  var iso = stampISO(), minute = stampMinute();
+  var id = 'M-' + p.y + p.m + p.d + '-' + p.hh + p.mm + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  var rec = { id: id, type: (type === 'inst' ? 'institution' : 'instructor'), typeLabel: (type === 'inst' ? '기관' : '강사'), submittedAt: iso, source: 'site:' + siteName() };
+  var row;
+  if(type === 'inst'){
+    rec.payload = {
+      org: $('#tgaiMmOrg').value.trim(), contact: $('#tgaiMmContact').value.trim(), phone: $('#tgaiMmPhone').value.trim(),
+      fields: chipsOf('#tgaiMmInstFields'), audience: $('#tgaiMmAud').value.trim(), schedule: $('#tgaiMmSched').value.trim(),
+      budget: $('#tgaiMmBudget').value || '', memo: $('#tgaiMmMemo').value.trim()
+    };
+    rec.consent = { privacy: $('#tgaiMmPrivInst').checked, marketing: $('#tgaiMmMktInst').checked };
+    row = [minute, '기관', rec.payload.org + ' / ' + rec.payload.contact, rec.payload.phone, rec.payload.fields.join(', '),
+           rec.payload.audience, rec.payload.schedule, rec.payload.budget, rec.payload.memo, '신규', ''];
+  } else {
+    rec.payload = {
+      name: $('#tgaiMmName').value.trim(), contact: $('#tgaiMmInsContact').value.trim(), fields: chipsOf('#tgaiMmInsFields'),
+      region: $('#tgaiMmRegion').value.trim(), career: $('#tgaiMmCareer').value.trim(), fee: $('#tgaiMmFee').value.trim(), intro: $('#tgaiMmIntro').value.trim()
+    };
+    rec.consent = { privacy: $('#tgaiMmPrivIns').checked, marketing: $('#tgaiMmMktIns').checked };
+    row = [minute, '강사', rec.payload.name, rec.payload.contact, rec.payload.fields.join(', '), rec.payload.region, '',
+           rec.payload.fee, '[경력·자격] ' + rec.payload.career + ' / [소개] ' + rec.payload.intro, '신규', ''];
+  }
+  rec.sheet = { tab: '매칭_접수', columns: 'A~K', row: row };
+  return rec;
+}
+function summaryText(rec){
+  var p = rec.payload, L = [];
+  L.push('[TGAI 강사·기관 매칭 신청 접수]');
+  L.push('접수번호: ' + rec.id);
+  L.push('접수시각: ' + rec.sheet.row[0] + ' (KST)');
+  if(rec.type === 'institution'){
+    L.push('유형: 강사가 필요해요 (기관·학교·학원)');
+    L.push('기관명: ' + p.org);
+    L.push('담당자: ' + p.contact);
+    L.push('연락처: ' + p.phone);
+    L.push('희망 분야: ' + p.fields.join(', '));
+    if(p.audience) L.push('대상·인원: ' + p.audience);
+    if(p.schedule) L.push('희망 날짜·차시: ' + p.schedule);
+    if(p.budget) L.push('예산 범위: ' + p.budget);
+    if(p.memo) L.push('요청 내용: ' + p.memo);
+  } else {
+    L.push('유형: 강의·협업 찾아요 (강사)');
+    L.push('이름: ' + p.name);
+    L.push('연락처/이메일: ' + p.contact);
+    L.push('가능 분야: ' + p.fields.join(', '));
+    L.push('활동 지역: ' + p.region);
+    if(p.career) L.push('경력·보유 자격: ' + p.career);
+    if(p.fee) L.push('희망 강사료 기준: ' + p.fee);
+    if(p.intro) L.push('한 줄 소개: ' + p.intro);
+  }
+  L.push('[동의] 개인정보 수집·이용(필수): 동의 / 마케팅·상세자료 수신(선택): ' + (rec.consent.marketing ? '동의' : '미동의'));
+  L.push('');
+  L.push('※ 시제품: 이 접수는 브라우저(localStorage)에만 저장되었습니다. 실제 접수는 시트 「매칭_접수」·n8n 웹훅 연결 후 확정됩니다.');
+  return L.join('\n');
+}
+
+function submitForm(type, form){
+  var errs = (type === 'inst') ? validateInst() : validateIns();
+  if(errs.length){ showErrors(form, errs); return; }
+  var rec = buildRecord(type);
+  var list = loadAll(); list.push(rec); saveAll(list);
+  if(WEBHOOK_URL){
+    try{
+      fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) }).catch(function(){});
+    }catch(e){}
+  }
+  $('#tgaiMmResId').textContent = rec.id;
+  $('#tgaiMmResTime').textContent = rec.sheet.row[0];
+  $('#tgaiMmSummary').textContent = summaryText(rec);
+  $('#tgaiMmJson').textContent = JSON.stringify(rec, null, 2);
+  refreshSaved();
+  showResult();
+  try{ $('#tgaiMmBody').scrollTop = 0; }catch(e){}
+}
+$('#tgaiMmFormInst').addEventListener('submit', function(e){ e.preventDefault(); submitForm('inst', this); });
+$('#tgaiMmFormIns').addEventListener('submit', function(e){ e.preventDefault(); submitForm('ins', this); });
+
+$('#tgaiMmAgain').addEventListener('click', function(){
+  var t = state.tab;
+  var form = t === 'inst' ? $('#tgaiMmFormInst') : $('#tgaiMmFormIns');
+  form.reset();
+  $$('.tgai-mm-chip', form).forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+  clearErrors(form);
+  showForm();
+  var first = t === 'inst' ? $('#tgaiMmOrg') : $('#tgaiMmName');
+  try{ first.focus(); }catch(e){}
+  try{ $('#tgaiMmBody').scrollTop = 0; }catch(e){}
+});
+
+function fallbackCopy(txt){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){ return false; }
+}
+function copyText(txt, btn){
+  function done(ok){
+    if(ok && btn){ var o = btn.getAttribute('data-label') || btn.textContent; btn.setAttribute('data-label', o); btn.textContent = '복사됨 ✓'; setTimeout(function(){ btn.textContent = o; }, 1500); }
+    else if(!ok){ alert('복사에 실패했습니다 — 내용을 직접 선택해 복사해 주세요.'); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(fallbackCopy(txt)); });
+  } else { done(fallbackCopy(txt)); }
+}
+$('#tgaiMmCopySummary').addEventListener('click', function(){ copyText($('#tgaiMmSummary').textContent, this); });
+$('#tgaiMmCopyJson').addEventListener('click', function(){ copyText($('#tgaiMmJson').textContent, this); });
+
+refreshSaved();
+})();
+</script>
+</body>
 </html>
