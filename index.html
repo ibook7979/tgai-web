@@ -1666,25 +1666,37 @@
             안녕하세요! <strong class="text-emerald-300">TGAI · tgaitech</strong> AI 안내입니다.<br>
             스마트농업 로보틱스, 기업 AI·GIS 구축, 맞춤형 제작 의뢰, 통합 스토어 안내를 도와드립니다.
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-1">
+          <div class="grid grid-cols-2 gap-1.5 pt-1">
             <button type="button" onclick="sendQuickMainQuestion('스마트농업 자율주행 방제 로봇 도입 문의와 견적 기준을 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
               스마트농업 로봇 도입
             </button>
             <button type="button" onclick="sendQuickMainQuestion('기업 AI·공간정보(GIS) 구축 범위와 상담 절차를 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
               기업 AI·GIS 구축
             </button>
             <button type="button" onclick="sendQuickMainQuestion('맞춤형 제작 의뢰와 통합 스토어 연계 방법을 알려주세요.')"
-                    class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] transition">
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
               맞춤형 제작·스토어
+            </button>
+            <button type="button" onclick="sendQuickMainQuestion('대한민국4차산업협회 자격증과 강사 위촉 과정 안내를 알려주세요.')"
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
+              협회·강사 과정
+            </button>
+            <button type="button" onclick="sendQuickMainQuestion('부동산·농지 입지 분석(농지 체크 리포트·토양 시료 접수 대행) 이용 방법을 알려주세요.')"
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
+              부동산·농지 분석
+            </button>
+            <button type="button" onclick="sendQuickMainQuestion('풍년곳간 B2B 농산물 도매 입점과 티지북스 출간·교재 문의 방법을 알려주세요.')"
+                    class="flex items-center justify-center text-center px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-400/30 font-semibold text-[11px] leading-snug transition">
+              풍년곳간·티지북스
             </button>
           </div>
         </div>
         <div class="px-3 py-2 bg-slate-900/90 border-t border-slate-800 flex justify-between items-center text-[11px]">
           <span class="text-slate-400">도입 견적이 필요하신가요?</span>
           <button type="button" onclick="toggleMainAgent(); openLeadModal('스마트농업·B2B 도입 견적 문의');" class="font-bold text-amber-400 underline">
-            견적 모달 열기
+            빠른 견적
           </button>
         </div>
         <form onsubmit="askMainAgent(event)" class="p-2.5 bg-slate-950 border-t border-slate-800 flex gap-2">
