@@ -551,7 +551,7 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- 카드 1: 미래 식량자원 스마트농업 -->
-                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group order-1 lg:order-none lg:col-start-1 lg:row-start-1">
                         <div>
                             <div class="h-52 relative overflow-hidden">
                                 <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&q=80&w=900" alt="스마트농업 자율주행 로봇" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -592,8 +592,40 @@
                         </div>
                     </div>
 
+                    <!-- TG스마트팜 · 농산물 B2B 도매 파트 (풍년곳간): 모바일에서는 스마트농업 카드 바로 아래, 데스크톱에서는 1행 카드들 아래 전체 폭 -->
+                    <div id="part-smartfarm-b2b" class="order-2 lg:order-none lg:col-start-1 lg:row-start-2 lg:col-span-3 scroll-mt-24">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-extrabold tracking-widest text-emerald-400 uppercase">TG SMARTFARM · AGRI B2B</span>
+                            <h3 class="mt-1 text-lg sm:text-xl font-bold text-white break-keep">TG스마트팜 · 농산물 B2B 도매 유통</h3>
+                        </div>
+                    <div id="preview-poongnyeon" class="amz-glass rounded-3xl overflow-hidden border-emerald-500/30 scroll-mt-24">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
+                                <img src="assets/poongnyeon-preview.jpg" alt="풍년곳간 (by TG스마트팜) 미리보기" width="800" height="476" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-transparent lg:bg-gradient-to-r"></div>
+                                <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px]">입점 접수 중</span>
+                            </div>
+                            <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
+                                <span class="text-[11px] font-extrabold tracking-widest text-emerald-400 uppercase">AGRI B2B 도매</span>
+                                <h3 class="mt-1.5 text-xl sm:text-2xl font-black text-white break-keep">
+                                    풍년곳간 <span class="text-emerald-300 text-base sm:text-lg font-extrabold">(by TG스마트팜)</span>
+                                </h3>
+                                <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">쌍령동 292 TG스마트팜 직영 수확과 산지 위탁 B2B 도매 플랫폼</p>
+                                <p class="mt-1.5 text-[11px] text-slate-500 break-keep">직영 수확·산지 위탁 B2B 도매 입점 및 납품 상담을 상시 접수합니다.</p>
+                                <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+                                    <button type="button" id="btn-poongnyeon-inquiry" onclick="openLeadModal('풍년곳간 입점·도매 문의')"
+                                            class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
+                                        <span>입점·도매 문의</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
                     <!-- 카드 2: 기업 AI 에이전트 & 웹/시스템 구축 -->
-                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group order-3 lg:order-none lg:col-start-2 lg:row-start-1">
                         <div>
                             <div class="h-52 relative overflow-hidden">
                                 <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=900" alt="기업 맞춤형 AI 에이전트" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -627,7 +659,7 @@
                     </div>
 
                     <!-- 카드 3: AI 공간정보(GIS) · 입지 분석 구축 -->
-                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div class="amz-glass rounded-3xl overflow-hidden flex flex-col justify-between group order-4 lg:order-none lg:col-start-3 lg:row-start-1">
                         <div>
                             <div class="h-52 relative overflow-hidden">
                                 <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=900" alt="AI 공간정보 GIS 입지 분석 구축" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
@@ -668,32 +700,6 @@
                                     <i class="fa-solid fa-arrow-right text-[10px] shrink-0" aria-hidden="true"></i>
                                 </a>
                                 <p class="mt-2 text-[10px] leading-relaxed text-slate-500 break-keep">※ 공식 분석·성적서 발급은 지정 전문기관이 수행합니다.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- [2026-12-31 추가] 풍년곳간 (by TG스마트팜) 미리보기 카드 -->
-                <div id="preview-poongnyeon" class="amz-glass rounded-3xl overflow-hidden mt-8 border-emerald-500/30 scroll-mt-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
-                            <img src="assets/poongnyeon-preview.jpg" alt="풍년곳간 (by TG스마트팜) 미리보기" width="800" height="476" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-transparent lg:bg-gradient-to-r"></div>
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-[11px]">입점 접수 중</span>
-                        </div>
-                        <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-                            <span class="text-[11px] font-extrabold tracking-widest text-emerald-400 uppercase">AGRI B2B 도매</span>
-                            <h3 class="mt-1.5 text-xl sm:text-2xl font-black text-white break-keep">
-                                풍년곳간 <span class="text-emerald-300 text-base sm:text-lg font-extrabold">(by TG스마트팜)</span>
-                            </h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">쌍령동 292 TG스마트팜 직영 수확과 산지 위탁 B2B 도매 플랫폼</p>
-                            <p class="mt-1.5 text-[11px] text-slate-500 break-keep">직영 수확·산지 위탁 B2B 도매 입점 및 납품 상담을 상시 접수합니다.</p>
-                            <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-                                <button type="button" id="btn-poongnyeon-inquiry" onclick="openLeadModal('풍년곳간 입점·도매 문의')"
-                                        class="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20">
-                                    <span>입점·도매 문의</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -841,29 +847,39 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <!-- [부분 추가] 수강생 즉시 전환용 '사회복지사 2급 학력별 맞춤 플랜' 요약 배너 -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16">
-                <div class="amz-glass rounded-3xl p-6 sm:p-8 border-cyan-500/30 bg-gradient-to-r from-slate-900/95 via-slateDeep to-slate-900/95">
-                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                        <div class="space-y-2">
-                            <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-extrabold">NO-LOGIN · 30초 무료 학습설계</span>
-                            <h3 class="text-xl sm:text-2xl font-black text-white">사회복지사 2급 · 내 최종 학력별 최단기 이수 플랜</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                별도 회원가입 없이 최종 학력만 선택하시면, 인가된 대한민국4차산업협회 제휴 교육기관의 장학 혜택 및 거주지 인근 실습기관을 안내해 드립니다.
-                            </p>
+                    <!-- TGAI PUBLISHING · 출간·전자책 파트 (티지북스): 통합 스토어 섹션 안, 인기 라인업 아래 -->
+                    <div id="part-tgbooks" class="mt-12 scroll-mt-24">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">TGAI PUBLISHING</span>
+                            <h3 class="mt-1 text-lg sm:text-xl font-bold text-white break-keep">AI·로봇·교육 실용서 출간 · 전자책 &amp; POD</h3>
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
-                            <button onclick="openLeadModal('사회복지사 2급 (전문대·대졸자 17과목 플랜)')"
-                                    class="px-5 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-cyan-500/20">
-                                전문대·대졸자 (17과목 / 약 3학기) 조회
-                            </button>
-                            <button onclick="openLeadModal('사회복지사 2급 (고등학교 졸업자 학위병행 플랜)')"
-                                    class="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-extrabold text-xs transition">
-                                고졸자 (학위병행 / 약 3~4학기) 조회
-                            </button>
+                        <div id="preview-tgbooks" class="amz-glass rounded-3xl overflow-hidden border-amber-500/30 scroll-mt-24">
+                            <div class="grid grid-cols-1 lg:grid-cols-12">
+                                <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
+                                    <img src="assets/tgbooks-preview.jpg" alt="티지북스 (TG Books) 미리보기" width="800" height="478" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-transparent lg:bg-gradient-to-r"></div>
+                                </div>
+                                <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
+                                    <span class="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">출간·교재 문의 접수 중</span>
+                                    <h3 class="mt-1.5 text-xl sm:text-2xl font-black text-white break-keep">
+                                        티지북스 <span class="text-amber-300 text-base sm:text-lg font-extrabold">(TG Books)</span>
+                                    </h3>
+                                    <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">현장 강의에서 축적한 AI·로봇·교육·실용서 전자책 &amp; POD 전용관</p>
+                                    <p class="mt-1.5 text-[11px] text-slate-500 break-keep">출간·교재 문의 접수 중 · 전자책 &amp; POD 교재 문의를 먼저 받고 있습니다.</p>
+                                    <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+                                        <button type="button" id="btn-tgbooks-inquiry" onclick="openLeadModal('티지북스 출간·교재 문의')"
+                                                class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20">
+                                            <span>출간·교재 문의</span>
+                                            <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                                        </button>
+                                        <a href="https://tgaitech.cafe24.com/" target="_blank" rel="noopener noreferrer"
+                                           class="text-xs font-bold text-amber-300 hover:text-amber-200 transition inline-flex items-center justify-center gap-1.5">
+                                            <span>전자책 몰(tgaitech.cafe24.com) 바로가기</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -890,6 +906,31 @@
                         <span>대한민국4차산업협회 홈페이지 바로가기</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
+                </div>
+
+                <!-- 수강생 즉시 전환용 '사회복지사 2급 학력별 맞춤 플랜' 요약 배너 (협회 자격 파트 안) -->
+                <div class="mb-10">
+                    <div class="amz-glass rounded-3xl p-6 sm:p-8 border-cyan-500/30 bg-gradient-to-r from-slate-900/95 via-slateDeep to-slate-900/95">
+                        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                            <div class="space-y-2">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-extrabold">NO-LOGIN · 30초 무료 학습설계</span>
+                                <h3 class="text-xl sm:text-2xl font-black text-white">사회복지사 2급 · 내 최종 학력별 최단기 이수 플랜</h3>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    별도 회원가입 없이 최종 학력만 선택하시면, 인가된 대한민국4차산업협회 제휴 교육기관의 장학 혜택 및 거주지 인근 실습기관을 안내해 드립니다.
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                                <button onclick="openLeadModal('사회복지사 2급 (전문대·대졸자 17과목 플랜)')"
+                                        class="px-5 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-cyan-500/20">
+                                    전문대·대졸자 (17과목 / 약 3학기) 조회
+                                </button>
+                                <button onclick="openLeadModal('사회복지사 2급 (고등학교 졸업자 학위병행 플랜)')"
+                                        class="px-5 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-extrabold text-xs transition">
+                                    고졸자 (학위병행 / 약 3~4학기) 조회
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -942,37 +983,6 @@
                 </div>
             </div>
 
-            <!-- [2026-12-31 추가] 티지북스 (TG Books) 미리보기 카드 -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
-                <div id="preview-tgbooks" class="amz-glass rounded-3xl overflow-hidden border-amber-500/30 scroll-mt-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12">
-                        <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
-                            <img src="assets/tgbooks-preview.jpg" alt="티지북스 (TG Books) 미리보기" width="800" height="478" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-transparent lg:bg-gradient-to-r"></div>
-                        </div>
-                        <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-                            <span class="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">TGAI PUBLISHING · 출간·교재 문의 접수 중</span>
-                            <h3 class="mt-1.5 text-xl sm:text-2xl font-black text-white break-keep">
-                                티지북스 <span class="text-amber-300 text-base sm:text-lg font-extrabold">(TG Books)</span>
-                            </h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">현장 강의에서 축적한 AI·로봇·교육·실용서 전자책 &amp; POD 전용관</p>
-                            <p class="mt-1.5 text-[11px] text-slate-500 break-keep">출간·교재 문의 접수 중 · 전자책 &amp; POD 교재 문의를 먼저 받고 있습니다.</p>
-                            <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-                                <button type="button" id="btn-tgbooks-inquiry" onclick="openLeadModal('티지북스 출간·교재 문의')"
-                                        class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20">
-                                    <span>출간·교재 문의</span>
-                                    <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
-                                </button>
-                                <a href="https://tgaitech.cafe24.com/" target="_blank" rel="noopener noreferrer"
-                                   class="text-xs font-bold text-amber-300 hover:text-amber-200 transition inline-flex items-center justify-center gap-1.5">
-                                    <span>전자책 몰(tgaitech.cafe24.com) 바로가기</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <!-- =================================================================
