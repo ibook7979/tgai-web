@@ -316,7 +316,7 @@
                     <button type="button" onclick="scrollToServicePreview('preview-tgbooks')"
                             class="flex items-center justify-between w-full text-left px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
                         <span>티지북스 <span class="text-amber-300">(TG Books)</span></span>
-                        <span class="shrink-0 ml-2 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold leading-none">준비 중</span>
+                        <span class="shrink-0 ml-2 px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold leading-none">문의 접수 중</span>
                     </button>
                 </div>
             </div>
@@ -949,15 +949,14 @@
                         <div class="relative h-52 sm:h-64 lg:h-auto lg:col-span-5 overflow-hidden">
                             <img src="assets/tgbooks-preview.jpg" alt="티지북스 (TG Books) 미리보기" width="800" height="478" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-top">
                             <div class="absolute inset-0 bg-gradient-to-t from-slateDeep/80 via-transparent to-transparent lg:bg-gradient-to-r"></div>
-                            <span class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-[11px]">오픈 준비 중</span>
                         </div>
                         <div class="lg:col-span-7 p-7 sm:p-9 flex flex-col justify-center">
-                            <span class="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">PREVIEW · TGAI PUBLISHING</span>
+                            <span class="text-[11px] font-extrabold tracking-widest text-amber-400 uppercase">TGAI PUBLISHING · 출간·교재 문의 접수 중</span>
                             <h3 class="mt-1.5 text-xl sm:text-2xl font-black text-white break-keep">
                                 티지북스 <span class="text-amber-300 text-base sm:text-lg font-extrabold">(TG Books)</span>
                             </h3>
                             <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed break-keep">현장 강의에서 축적한 AI·로봇·교육·실용서 전자책 &amp; POD 전용관</p>
-                            <p class="mt-1.5 text-[11px] text-slate-500 break-keep">화면 시제품 미리보기 · 정식 오픈 전 출간·교재 문의를 먼저 받고 있습니다.</p>
+                            <p class="mt-1.5 text-[11px] text-slate-500 break-keep">출간·교재 문의 접수 중 · 전자책 &amp; POD 교재 문의를 먼저 받고 있습니다.</p>
                             <div class="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
                                 <button type="button" id="btn-tgbooks-inquiry" onclick="openLeadModal('티지북스 출간·교재 문의')"
                                         class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition inline-flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20">
@@ -1216,16 +1215,7 @@
             </svg>
         </a>
 
-        <!-- 3) 빠른 견적·상담 원형 버튼 -->
-        <button type="button" onclick="openLeadModal('빠른 도입 견적 및 수강 상담')"
-                class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black shadow-xl shadow-amber-500/25 flex flex-col items-center justify-center leading-none transition hover:scale-105"
-                aria-label="빠른 견적 및 상담"
-                title="빠른 견적 · 상담">
-            <i class="fa-solid fa-headset text-sm"></i>
-            <span class="text-[9px] font-black mt-0.5">견적</span>
-        </button>
-        <!-- ▼ 새 버튼 1개 : 강사·기관 매칭 신청 -->
-        <!-- ① 새 버튼 1개 — 기존 우측 하단 스택의 마지막(견적 버튼 다음)에 추가 -->
+        <!-- 3) 강사·기관 매칭 신청 원형 버튼 (2027-01-01: 기존 '빠른 견적·상담' 버튼 자리를 교체, 접힘 메뉴에 포함) -->
         <button type="button" id="tgaiMmOpen" class="tgai-mm-fab" aria-label="강사·기관 매칭 신청" title="강사·기관 매칭 신청" aria-haspopup="dialog" aria-controls="tgaiMmOverlay">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span>매칭</span>
@@ -1773,7 +1763,7 @@
       }
 
     </script>
-<script src="tgai-voice-fold.js?v=7" defer></script>
+<script src="tgai-voice-fold.js?v=8" defer></script>
 <!-- ▼ 새 팝업 1개 + 스타일 + 스크립트 (강사·기관 매칭 신청) -->
 <!-- ② 새 팝업 1개 : 강사·기관 매칭 신청 -->
 <div id="tgaiMmOverlay" class="tgai-mm-overlay" hidden>

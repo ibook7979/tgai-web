@@ -1,4 +1,4 @@
-// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·견적 2초 자동 접힘, 기존 버튼 색상 유지)
+// TGAI 음성 마이크 + 맨 위 얇은 선 화살표 접기/펼치기 (접을 때 아래 방향, 펼칠 때 위 방향, AI·마이크 항상 표시, 카톡·매칭 2초 자동 접힘, 기존 버튼 색상 유지)
 (function () {
   if (window.__tgaiVoiceFold) return;
   window.__tgaiVoiceFold = true;
@@ -15,7 +15,7 @@
   ].join('\n');
   document.head.appendChild(style);
 
-  var MIC_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>'; var FOLD_LABELS = ['카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담'];
+  var MIC_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>'; var FOLD_LABELS = ['카카오톡으로 상담하기', '카카오톡 채널 상담', '카카오톡으로 문의하기', '빠른 견적 요청', '빠른 견적 및 상담', '강사·기관 매칭 신청'];
   var ARROW_DOWN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
   var ARROW_UP = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>';
 
